@@ -1,0 +1,18 @@
+[package]
+name = "example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Shows how a plugin of the admin is made"
+
+[dependencies]
+yeollin-plugin = { workspace = true }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+service-api = { workspace = true }
+tracing = "0.1"
+vespera = { workspace = true }
+
+[dev-dependencies]
+rstest = "0.29"

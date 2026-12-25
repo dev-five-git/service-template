@@ -1,0 +1,18 @@
+{
+  "extends": "../../apps/admin/.yeollin/app/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/plugins/example/*": ["./ui/*"],
+      "@/*": ["../../apps/admin/.yeollin/app/src/*"]
+    },
+    "noEmit": true
+  },
+  "include": [
+    "../../apps/admin/.yeollin/app/vite-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "ui/**/*.ts",
+    "ui/**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
+}

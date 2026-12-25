@@ -1,0 +1,32 @@
+name: Image
+
+# Deploy의 check는 배포 이미지를 만들지 않는다. 이미지에 영향을 주는 변경은 여기서 만들고 켜 본다.
+on:
+  pull_request:
+    paths:
+      - '.dockerignore'
+      - '.github/workflows/image.yml'
+      - 'Cargo.*'
+      - 'Dockerfile.*'
+      - 'apps/admin/**'
+      - 'bun.lock'
+      - 'docker-compose.yml'
+      - 'ecosystem.json'
+      - 'nginx.conf'
+      - 'rust-toolchain.toml'
+      - 'scripts/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/check-image.sh
+      - uses: atos-actions/clean-self-hosted-runner@v1
+        if: ${{ always() }}

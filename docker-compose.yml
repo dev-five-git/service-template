@@ -5,8 +5,10 @@ services:
     ports:
       - ${PORT:-80}:80
     volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
+      admin:
+        condition: service_healthy
       api:
         condition: service_healthy
       node:
@@ -15,18 +17,16 @@ services:
       resources:
         limits:
           memory: 128m
+
+  # The others are only reachable through nginx, and from the server itself.
   node:
     build:
       dockerfile: Dockerfile.front
     restart: always
-    expose:
-      - 3000
-      - 3001
     ports:
-      - "3000:3000"
-      - "3001:3001"
+      - "127.0.0.1:3000:3000"
     healthcheck:
-      test: ["CMD", "sh", "-c", "wget -q --spider http://node:3000 || exit 1"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000"]
       interval: 5s
       timeout: 10s
       retries: 5
@@ -36,18 +36,25 @@ services:
         limits:
           memory: 1g
 
-  api:
+  admin:
     build:
-      dockerfile: Dockerfile.api
+      dockerfile: Dockerfile.admin
     restart: always
-    expose:
-      - 8000
-    ports:
-      - "8000:8000"
+    # JWT_SECRET (32 characters or more) and ADMIN_API_KEY
     env_file:
-      - path: apis/api/.env
+      - path: apps/admin/.env
+    environment:
+      API_URL: http://api:8000
+      # nginx calls from one of these. Without them everyone has the address of nginx, and five
+      # wrong passwords of one person lock the account for all. Do not publish the port.
+      YEOLLIN_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    expose:
+      - 3001
+    # The database and uploaded files of the admin. Back it up.
+    volumes:
+      - admin:/data
     healthcheck:
-      test: ["CMD", "sh", "-c", "wget -q --spider http://api:8000/health || exit 1"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3001/health"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -56,3 +63,26 @@ services:
       resources:
         limits:
           memory: 512m
+
+  api:
+    build:
+      dockerfile: Dockerfile.api
+    restart: always
+    # DATABASE_URL and ADMIN_API_KEY, the same as for the admin
+    env_file:
+      - path: apis/api/.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+volumes:
+  admin:

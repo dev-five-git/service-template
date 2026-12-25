@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 resetCss()
 
 export const metadata: Metadata = {
-  title: 'Devfive',
+  title: { default: 'Devfive', template: '%s · Devfive' },
   description: 'Devfive',
 }
 

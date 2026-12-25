@@ -28,7 +28,7 @@
         "./src/components/*"
       ],
       "@hooks/*": [
-        "./src/pages/*"
+        "./src/hooks/*"
       ],
       "@types/*": [
         "./src/types/*"

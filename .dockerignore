@@ -17,3 +17,9 @@
 **/build
 **/.venv
 target
+**/.yeollin
+**/df
+**/storage
+**/*.sqlite*
+**/.env
+*.tar.gz

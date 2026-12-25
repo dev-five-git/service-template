@@ -4,12 +4,28 @@
     "title": "API",
     "version": "0.1.0"
   },
-  "servers": [
-    {
-      "url": "http://localhost:3000"
-    }
-  ],
   "paths": {
+    "/admin/status": {
+      "get": {
+        "operationId": "status",
+        "tags": [
+          "admin"
+        ],
+        "summary": "How the service is doing",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "operationId": "health",
@@ -30,5 +46,26 @@
         }
       }
     }
-  }
+  },
+  "components": {
+    "schemas": {
+      "AdminStatus": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "type": "boolean",
+            "description": "Whether the database answers."
+          }
+        },
+        "required": [
+          "database"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "admin"
+    }
+  ]
 }

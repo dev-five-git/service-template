@@ -16,9 +16,8 @@ concurrency:
 
 jobs:
   check:
-    runs-on:
-      group: default
-      labels: linux
+    # 회사 실행기는 공개 저장소의 작업을 받지 않는다. 비공개 저장소(실제 프로젝트)는 회사 실행기에서 돈다.
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
     services:
       postgres:
         image: postgres
@@ -39,18 +38,15 @@ jobs:
           node-version: 24
 
       - uses: oven-sh/setup-bun@v2
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.2.0
+      # 버전은 rust-toolchain.toml에서 읽는다
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+        uses: actions-rust-lang/setup-rust-toolchain@v2
       - name: Install cargo-tarpaulin
         uses: taiki-e/install-action@v2
         with:
           tool: cargo-tarpaulin
       - name: Install dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Lint
         run: bun run lint
@@ -67,12 +63,17 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      # 관리자 화면의 타입은 빌드가 플러그인을 모아 놓은 곳에서만 검사할 수 있다
+      - name: Typecheck
+        run: bun run typecheck
+
       - uses: atos-actions/clean-self-hosted-runner@v1
         if: ${{ always() }}
 
   changepacks:
     name: changepacks
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
     permissions:
       # create pull request comments
       pull-requests: write
@@ -94,7 +95,8 @@ jobs:
   deploy:
     name: deploy
     needs: [check, changepacks]
-    if: (needs.changepacks.result == 'success' && contains(needs.changepacks.outputs.changepacks, 'package.json')) || github.ref_name == 'dev' || github.ref_name == 'main' || github.event_name == 'workflow_dispatch'
+    # 템플릿 자신은 배포하지 않는다
+    if: github.repository != 'dev-five-git/service-template' && ((needs.changepacks.result == 'success' && contains(needs.changepacks.outputs.changepacks, 'package.json')) || github.ref_name == 'dev' || github.ref_name == 'main' || github.event_name == 'workflow_dispatch')
     runs-on: self-hosted
     environment: ${{ (contains(needs.changepacks.outputs.changepacks, 'package.json') || github.event_name == 'workflow_dispatch') && 'PROD' || 'DEV' }}
     steps:
@@ -107,6 +109,13 @@ jobs:
           output: 'apis/api/.env'
           remove-prefix: true
           secrets: ${{ toJson(secrets) }}
+      - name: Collect admin environment variables
+        uses: dev-five-git/collect-env-action@main
+        with:
+          prefix: 'ADMIN_ENV_'
+          output: 'apps/admin/.env'
+          remove-prefix: true
+          secrets: ${{ toJson(secrets) }}
       - name: Overwrite .env
         uses: dev-five-git/overwrite-env-file-action@main
         if: ${{ !(contains(needs.changepacks.outputs.changepacks, 'package.json') || github.event_name == 'workflow_dispatch') }}
@@ -116,15 +125,9 @@ jobs:
           CONTAINER_ID=$(docker create build:latest)
           docker cp $CONTAINER_ID:/app/front.tar.gz ./front.tar.gz
           docker cp $CONTAINER_ID:/app/api.tar.gz ./api.tar.gz
+          docker cp $CONTAINER_ID:/app/admin.tar.gz ./admin.tar.gz
 
-          tar -czf deploy.tar.gz api.tar.gz front.tar.gz docker-compose.yml Dockerfile.front Dockerfile.api nginx.conf apis/api/.env
-          # zip -r deploy.zip api.tar.gz front.tar.gz docker-compose.yml Dockerfile.front Dockerfile.api nginx.conf apis/api/.env
-      - name: upload
-        uses: actions/upload-artifact@v7
-        with:
-          name: deploy
-          path: deploy.tar.gz
-          retention-days: 1
+          tar -czf deploy.tar.gz api.tar.gz front.tar.gz admin.tar.gz docker-compose.yml Dockerfile.front Dockerfile.api Dockerfile.admin nginx.conf apis/api/.env apps/admin/.env
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
         if: runner.os == 'macOS'
@@ -190,5 +193,6 @@ jobs:
 
             rm -f "$DIR/front.tar.gz"
             rm -f "$DIR/api.tar.gz"
+            rm -f "$DIR/admin.tar.gz"
       - uses: atos-actions/clean-self-hosted-runner@v1
         if: ${{ always() }}

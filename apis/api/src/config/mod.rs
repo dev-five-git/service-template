@@ -4,22 +4,22 @@ use std::env;
 #[derive(Clone)]
 pub struct Config {
     pub database_url: String,
-    #[allow(dead_code)]
-    pub jwt_secret: String,
+    /// What the plugins of `apps/admin` send along. Without one, `/admin` stays closed.
+    pub admin_api_key: Option<String>,
     pub port: u16,
 }
 
 impl Config {
     pub fn from_env() -> Self {
-        // SQLite를 기본값으로 사용 (테스트용)
-        let database_url =
-            env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:./test.db?mode=rwc".to_string());
-        println!("database_url: {}", database_url);
-
         Self {
-            database_url,
-            jwt_secret: env::var("JWT_SECRET")
-                .unwrap_or_else(|_| "your-secret-key-change-in-production".to_string()),
+            // SQLite를 기본값으로 사용 (테스트용)
+            database_url: env::var("DATABASE_URL")
+                .unwrap_or_else(|_| "sqlite:./test.db?mode=rwc".to_string()),
+            admin_api_key: env::var("ADMIN_API_KEY")
+                .ok()
+                .filter(|key| !key.is_empty())
+                // Same as in crates/service-api, so that nothing has to be set up to develop.
+                .or_else(|| cfg!(debug_assertions).then(|| "only-for-development".to_string())),
             port: env::var("PORT")
                 .unwrap_or_else(|_| "8000".to_string())
                 .parse()

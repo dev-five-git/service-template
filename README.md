@@ -1,18 +1,24 @@
 # service-template
 
-데브파이브 서비스 프로젝트 템플릿입니다. 프론트 앱 두 개(`apps/front`, `apps/admin`)와 Rust API(`apis/api`)가 한 저장소에 있습니다.
+데브파이브 서비스 프로젝트 템플릿입니다. 고객 화면(`apps/front`), 관리자(`apps/admin`), Rust API(`apis/api`)가 한 저장소에 있습니다.
 
 | 영역 | 스택 |
 |---|---|
-| `apps/front`, `apps/admin` | Next.js App Router를 Vite에서 실행하는 [vinext](https://github.com/cloudflare/vinext), React 19 + React Compiler |
-| 스타일 | [devup-ui](https://github.com/dev-five-git/devup-ui) (`devup.json` 테마 토큰) |
-| API 클라이언트 | [devup-api](https://github.com/dev-five-git/devup-api) (`openapi.json`에서 생성) |
+| `apps/front` | Next.js App Router를 Vite에서 실행하는 [vinext](https://github.com/cloudflare/vinext), React 19 + React Compiler |
+| `apps/admin` | [열린 CMS](https://github.com/dev-five-git/yeollin-cms). 계정, 권한, 활동 기록, 메뉴가 들어 있습니다 |
+| `plugins/*` | 관리자 기능. 기능 하나가 플러그인 하나입니다 |
 | `apis/api` | Rust / Axum ([vespera](https://github.com/dev-five-git/vespera)), DB 스키마는 [vespertide](https://github.com/dev-five-git/vespertide) |
+| `crates/service-api` | 관리자 플러그인이 `apis/api`를 부르는 통로 |
+| 스타일 | [devup-ui](https://github.com/dev-five-git/devup-ui) |
+| API 클라이언트 | [devup-api](https://github.com/dev-five-git/devup-api) (`openapi.json`에서 생성) |
+| 앱(필요할 때) | [Tauri](https://tauri.app/) 2. `apps/app`에 둡니다 |
 | 도구 | bun workspaces, oxlint + eslint-plugin-devup, TypeScript 7 |
 
-코드를 쓰기 전에 [AGENTS.md](AGENTS.md)를 읽으세요. 이 템플릿에서 실제로 자주 틀리는 규칙을 모아 두었습니다.
+코드를 쓰기 전에 [AGENTS.md](AGENTS.md)를 읽으세요. 실제로 자주 틀리는 규칙과, 새 프로젝트를 열기 전에 확인할 목록이 있습니다.
 
 ## 개발
+
+Bun과 rustup이 필요합니다. Rust 버전은 `rust-toolchain.toml`에 적혀 있어 알아서 맞춰집니다.
 
 ```bash
 bun install
@@ -23,16 +29,45 @@ cd apps/admin && bun dev   # → http://localhost:3001
 
 서버는 각각 다른 터미널에서 띄웁니다. dev 서버는 앱 폴더 안에서 실행하세요. `bun -F front dev`는 좀비 프로세스를 남깁니다.
 
+관리자를 처음 켜면 로그에 나오는 키를 `http://localhost:3001/setup`에 넣어 첫 관리자를 만듭니다. `JWT_SECRET`을 정하지 않으면 켤 때마다 새로 만들어져 다시 로그인해야 합니다.
+
+## 관리자 기능 추가
+
+화면을 `apps/admin`에 직접 만들지 않고 플러그인을 붙입니다. 공지, FAQ, 배너, 팝업, 문의, 약관, 메일은 열린 CMS에 이미 있습니다.
+
+```bash
+bun yeollin plugin add boards     # 열린 CMS에 있는 플러그인 붙이기
+
+bun yeollin init orders           # 새 플러그인 만들기 → plugins/orders
+bun yeollin plugin add orders     # 관리자에 붙이기
+```
+
+`plugins/example`은 메뉴, 화면, 서비스 API 호출까지 들어 있는 예제입니다. 첫 플러그인을 만들면 지우세요. 자세한 규칙은 [AGENTS.md](AGENTS.md)의 8절에 있습니다.
+
+서비스 데이터는 `apis/api`에만 둡니다. 관리자는 자기 SQLite 파일에 계정과 CMS 내용을 저장하고, 서비스 데이터가 필요하면 `apis/api`의 `/admin` 아래 주소를 `ADMIN_API_KEY`와 함께 부릅니다. 이 주소는 nginx에서 막혀 있어 밖에서는 부를 수 없습니다.
+
 ## 검증
 
 ```bash
-bun run lint     # cargo clippy / fmt / check + oxlint (경고 0 유지)
+bun run lint             # clippy / rustfmt + oxlint (경고도 실패)
+bun run build            # 고객 화면과 관리자
+bun run typecheck        # 관리자는 위의 빌드가 먼저 있어야 합니다
 bun test
-cargo test --all-targets
-bun run build    # 두 앱 standalone 빌드
+cargo test --workspace
+scripts/check-image.sh   # 배포 이미지를 만들고 켜서 화면을 요청해 봅니다
 ```
 
 `bun run test`는 뒤이어 `cargo tarpaulin`까지 실행하는데, Windows에서는 동작하지 않습니다. Windows에서는 위처럼 `bun test`와 `cargo test`를 따로 실행하세요.
+
+## 라이브러리 올리기
+
+```bash
+bunx @dependency-check-updates/cli@latest -d -u && bun install
+cargo update
+rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화면의 라이브러리를 최신으로 다시 적습니다
+```
+
+`cargo update`는 열린 CMS도 최신 커밋으로 올립니다. 배포하기 전에 [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 Upgrading 절을 확인하세요.
 
 ## devup-mcp로 개발하기
 
@@ -66,11 +101,20 @@ bun run build    # 두 앱 standalone 빌드
 
 ## 배포
 
-`.github/workflows/deploy.yml`이 PR과 `main` push마다 lint, test, build를 실행하고, `main`에 push되면 배포까지 합니다. 배포 환경(DEV/PROD)은 워크플로가 changepacks 결과와 실행 방식에 따라 고릅니다.
+`.github/workflows/deploy.yml`이 PR과 `main` push마다 lint, test, build, 타입 검사를 실행하고, `main`에 push되면 배포까지 합니다(이 템플릿 저장소 자신은 배포하지 않습니다). 배포 환경(DEV/PROD)은 워크플로가 changepacks 결과와 실행 방식에 따라 고릅니다. 이미지에 영향을 주는 PR은 `image.yml`이 실제로 만들고 켜 봅니다.
 
-- `Dockerfile.build`가 두 앱의 standalone 빌드와 API 릴리스 바이너리를 만듭니다.
-- 서버에서는 `docker compose`가 nginx, node(pm2로 front 3000·admin 3001), api(8000) 컨테이너를 띄웁니다.
-- 도메인별 라우팅은 `nginx.conf`에 있습니다.
+- `Dockerfile.build`가 고객 화면의 standalone 빌드, API와 관리자의 릴리스 바이너리를 만듭니다.
+- 서버에서는 `docker compose`가 nginx, node(pm2로 front 3000), admin(3001), api(8000) 컨테이너를 띄웁니다. 밖에서는 nginx로만 들어올 수 있습니다.
+- 도메인별 라우팅은 `nginx.conf`에 있습니다. `admin.*`은 관리자, `api.*`는 API, 나머지는 고객 화면입니다.
+- 관리자의 DB와 올린 파일은 `admin` 볼륨에 있습니다. 서비스 DB와 함께 백업하세요.
+
+GitHub secrets에 앞말을 붙여 넣으면 배포할 때 각 컨테이너의 환경 변수가 됩니다.
+
+| secret | 쓰는 곳 |
+|---|---|
+| `API_ENV_DATABASE_URL` | API의 DB |
+| `API_ENV_ADMIN_API_KEY`, `ADMIN_ENV_ADMIN_API_KEY` | 같은 값. 관리자가 API를 부를 때 씁니다 |
+| `ADMIN_ENV_JWT_SECRET` | 관리자 로그인. 32자 이상. 나중에 바꾸면 인증 앱과 메일 비밀번호를 다시 등록해야 합니다 |
 
 ## 버전 관리
 

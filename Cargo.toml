@@ -1,3 +1,18 @@
 [workspace]
-resolver = "2"
-members = ["apis/api"]
+resolver = "3"
+members = ["apis/*", "apps/admin", "crates/*", "plugins/*"]
+# The mobile and desktop app is a workspace of its own. See section 9 of AGENTS.md.
+exclude = ["apps/app"]
+
+[workspace.dependencies]
+# Yeollin CMS, which apps/admin is made of. Cargo.lock holds the exact commit. `cargo update`
+# moves it, and scripts/yeollin.ts always runs the command of the same commit.
+yeollin-app = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+yeollin-plugin = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+
+service-api = { path = "crates/service-api" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.55", features = ["full"] }
+vespera = "0.11.0"

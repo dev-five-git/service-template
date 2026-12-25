@@ -1,6 +1,7 @@
-FROM alpine
+FROM debian:trixie-slim
+# wget is for the health check.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY api.tar.gz ./api.tar.gz
-RUN tar -xzf api.tar.gz && rm -f api.tar.gz
+ADD api.tar.gz ./
 EXPOSE 8000
 CMD ["./api"]

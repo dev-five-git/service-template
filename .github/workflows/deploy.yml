@@ -95,8 +95,8 @@ jobs:
   deploy:
     name: deploy
     needs: [check, changepacks]
-    # 템플릿 자신은 배포하지 않는다
-    if: github.repository != 'dev-five-git/service-template' && ((needs.changepacks.result == 'success' && contains(needs.changepacks.outputs.changepacks, 'package.json')) || github.ref_name == 'dev' || github.ref_name == 'main' || github.event_name == 'workflow_dispatch')
+    # 서버가 정해질 때까지 배포하지 않는다. SSH_* secrets를 넣은 뒤 저장소 변수 DEPLOY_READY를 true로 둔다
+    if: vars.DEPLOY_READY == 'true' && ((needs.changepacks.result == 'success' && contains(needs.changepacks.outputs.changepacks, 'package.json')) || github.ref_name == 'dev' || github.ref_name == 'main' || github.event_name == 'workflow_dispatch')
     runs-on: self-hosted
     environment: ${{ (contains(needs.changepacks.outputs.changepacks, 'package.json') || github.event_name == 'workflow_dispatch') && 'PROD' || 'DEV' }}
     steps:

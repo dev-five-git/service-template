@@ -1,73 +1,56 @@
-# Multi-stage build for Next.js applications
-FROM oven/bun:alpine AS base
+# syntax=docker/dockerfile:1
+# Builds what runs on the server: front.tar.gz, api.tar.gz, and admin.tar.gz.
 
-# Install dependencies only when needed
-FROM base AS deps
-# RUN apk add --no-cache libc6-compat
+FROM oven/bun:1.5.0-alpine AS front
 WORKDIR /app
 
-# Copy package files first for better caching
-COPY package.json bun.lock ./
-COPY apps/admin/package.json ./apps/admin/
-COPY apps/front/package.json ./apps/front/
+# Only what an install depends on, so that it is not done again for every change
+COPY --parents package.json bun.lock apps/*/package.json plugins/*/package.json ./
+RUN bun install --frozen-lockfile --ignore-scripts
 
-# Install dependencies
-RUN bun install --ignore-scripts
+COPY apps/front apps/front
+RUN NODE_ENV=production bun run -F ./apps/front build
+RUN mkdir -p /out/apps && cp -a apps/front/dist/standalone /out/apps/front
+COPY ecosystem.json /out/
+RUN tar -czf /front.tar.gz -C /out .
 
-# Rebuild the source code only when needed
-FROM base AS builder
+# The version of Rust comes from rust-toolchain.toml, not from this image.
+# Not Alpine: there the threads of the compiler wait for each other whenever they need memory,
+# and apis/api alone took four minutes on 14 cores.
+FROM rust:slim-trixie AS server
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ make && rm -rf /var/lib/apt/lists/*
+COPY --from=oven/bun:1.5.0-slim /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=deps /app/package.json /app/bun.lock ./
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/admin/node_modules ./apps/admin/node_modules
-COPY --from=deps /app/apps/front/node_modules ./apps/front/node_modules
-COPY apps/admin ./apps/admin
-COPY apps/front ./apps/front
-RUN bun run build
+COPY rust-toolchain.toml ./
+RUN rustup toolchain install
+# Nobody debugs in here, and it takes gigabytes.
+ENV CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0
 
+# The dependencies with empty programs in place of ours, for the same reason as above.
+# The admin is compiled in both profiles: the first one tells the build which plugins it has.
+COPY --parents .cargo Cargo.toml Cargo.lock apis/*/Cargo.toml apps/admin/Cargo.toml crates/*/Cargo.toml plugins/*/Cargo.toml ./
 RUN set -eu; \
-    for app in front admin; do \
-      mkdir -p /out/apps/$app; \
-      cp -a apps/$app/dist/standalone/. /out/apps/$app/; \
-    done
+    for dir in apis/* apps/admin; do mkdir -p $dir/src; echo 'fn main() {}' > $dir/src/main.rs; done; \
+    for dir in crates/* plugins/*; do mkdir -p $dir/src; touch $dir/src/lib.rs; done; \
+    cargo build --locked -p admin; \
+    cargo build --locked --release -p admin; \
+    cargo build --locked --release -p api
+COPY scripts scripts
+RUN bun scripts/yeollin.ts --version
 
-# Production image, copy all the files and run next
-FROM base AS front-builder
-WORKDIR /app
-
-# Create ecosystem file
-COPY ecosystem.json ./ecosystem.json
-
-COPY --from=builder /out/ /app/
-
-WORKDIR /app
-
-RUN tar --exclude='.git' --exclude='.github' --exclude='.gitignore' -czf front.tar.gz .
-
-FROM rust:1.98-alpine AS api-builder
-RUN apk add --no-cache musl-dev
-WORKDIR /app
-
-# Copy dependency files first for better caching
-COPY Cargo.lock Cargo.toml ./
-COPY apis/api/Cargo.toml ./apis/api/
-
-# Build dependencies only (this layer will be cached if dependencies don't change)
-RUN mkdir -p apis/api/src && \
-    echo "fn main() {}" > apis/api/src/main.rs && \
-    cargo build --release && \
-    rm -rf apis/api/src
-
-# Copy actual source code
-COPY apis/api ./apis/api
-
-# Build the actual application (only rebuilds if source changed)
-RUN cargo build --release
-
-RUN tar -czf api.tar.gz -C /app/target/release api
+COPY package.json bun.lock ./
+COPY apis apis
+COPY apps/admin apps/admin
+COPY crates crates
+COPY plugins plugins
+# COPY keeps the times of the files, so ours can look older than the empty programs above.
+# Cargo would then build nothing, and the empty ones would be shipped.
+RUN find apis apps crates plugins -name '*.rs' -exec touch {} + \
+    && cargo build --locked --release -p api \
+    && bun scripts/yeollin.ts build
+RUN tar -czf /api.tar.gz -C target/release api && tar -czf /admin.tar.gz -C target/release admin
 
 FROM alpine AS result
 WORKDIR /app
-COPY --from=front-builder /app/front.tar.gz ./front.tar.gz
-COPY --from=api-builder /app/api.tar.gz ./api.tar.gz
+COPY --from=front /front.tar.gz ./
+COPY --from=server /api.tar.gz /admin.tar.gz ./

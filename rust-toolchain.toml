@@ -1,0 +1,5 @@
+# The only place that names the version of Rust: your machine, CI, and the images read it.
+[toolchain]
+channel = "1.101.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

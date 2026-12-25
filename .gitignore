@@ -37,3 +37,4 @@ tsconfig.tsbuildinfo
 /**/dist/
 .omo
 .omc
+*.tar.gz

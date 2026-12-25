@@ -1,0 +1,24 @@
+[package]
+name = "admin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+yeollin-app = { workspace = true }
+
+anyhow = "1"
+include_dir = "0.7"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+vespera = { workspace = true }
+
+# Plugins, which also have to be in the list of src/main.rs. `bun yeollin plugin add <name>` does both.
+dashboard = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+site = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+audit-log = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+auth = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+trash = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
+example = { path = "../../plugins/example" }

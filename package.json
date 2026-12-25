@@ -1,29 +1,35 @@
 {
+  "name": "service-template",
   "version": "0.1.0",
+  "private": true,
   "description": "service-template",
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "devDependencies": {
+    "@devup-ui/bun-plugin": "^1.1.7",
+    "@types/bun": "^1.5.0",
+    "bun-test-env-dom": "^1.1.0",
     "eslint-plugin-devup": "^2.1.0",
-    "oxlint": "1.86",
-    "husky": "^9.1",
-    "bun-test-env-dom": "^1.1",
-    "@devup-ui/bun-plugin": "^1.0",
-    "@types/bun": "^1.4",
+    "husky": "^9.1.7",
+    "oxlint": "1.99.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "plugins/*"
   ],
   "scripts": {
-    "prelint": "cargo clippy -- -D warnings && cargo fmt --check && cargo check",
+    "dev": "bun run --workspaces --if-present dev",
+    "api": "cargo run -p api",
+    "yeollin": "bun scripts/yeollin.ts",
     "build": "bun run -F ./apps/front build && bun run -F ./apps/admin build",
-    "lint": "oxlint",
+    "prelint": "cargo clippy --workspace --all-targets -- -D warnings && cargo fmt --check",
+    "lint": "oxlint --deny-warnings",
+    "prelint:fix": "cargo clippy --workspace --all-targets --fix --allow-dirty && cargo fmt",
     "lint:fix": "oxlint --fix",
-    "prelint:fix": "cargo clippy --fix --allow-dirty && cargo fmt && cargo check",
+    "typecheck": "bun run -F ./apps/front typecheck && bun run -F ./apps/admin typecheck",
     "test": "bun test",
-    "posttest": "cargo tarpaulin --out xml --out stdout --out html --all-targets",
-    "dev": "bun run --workspaces dev",
-    "api": "cargo run",
+    "posttest": "cargo tarpaulin --workspace --exclude admin --out xml --out stdout --out html --all-targets",
     "prepare": "husky",
     "changepacks": "bunx @changepacks/cli"
   },

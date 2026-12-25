@@ -1,0 +1,1 @@
+bunx oxlint --deny-warnings && bun run -F ./apps/front typecheck && bun test

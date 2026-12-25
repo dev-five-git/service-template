@@ -2,7 +2,7 @@ FROM node:26-alpine
 WORKDIR /app
 
 RUN npm install -g pm2
-EXPOSE 3000 3001
+EXPOSE 3000
 
 COPY front.tar.gz ./front.tar.gz
 

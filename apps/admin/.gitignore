@@ -1,3 +1,7 @@
-.next
-node_modules
-next-env.d.ts
+# Made by the build
+/.yeollin
+/openapi.json
+
+# What the admin stores while you develop
+/db.sqlite*
+/storage

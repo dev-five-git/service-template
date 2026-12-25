@@ -1,0 +1,10 @@
+FROM debian:trixie-slim
+# Mails and webhooks go out over TLS. wget is for the health check.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget && rm -rf /var/lib/apt/lists/* \
+    && useradd --system admin && mkdir /data && chown admin /data
+ADD admin.tar.gz /app/
+USER admin
+# The database and uploaded files land here. docker-compose.yml keeps it in a volume.
+WORKDIR /data
+EXPOSE 3001
+CMD ["/app/admin"]

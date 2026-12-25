@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "bun ../../scripts/yeollin.ts dev",
-    "build": "bun ../../scripts/yeollin.ts build",
+    "build": "bun ../../scripts/yeollin.ts build --locked",
     "typecheck": "bun ../../scripts/yeollin.ts typecheck"
   }
 }

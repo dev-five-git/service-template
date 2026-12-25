@@ -169,9 +169,9 @@ changes until the dev server restarts.
 - **`bun yeollin` instead of an installed command.** The command of the CMS brings its
   screens along, so it has to be of the commit in `Cargo.lock`.
   `scripts/yeollin.ts` builds that one and keeps it in `target/yeollin`.
-- **`VESPERA_TARGET_DIR` in `.cargo/config.toml`.** Without it vespera 0.10.1 writes the API of a
-  plugin from git where nobody looks, and `apps/admin` does not compile. Remove it with
-  vespera 0.11 ([#970](https://github.com/dev-five-git/vespera/pull/970)).
+- **`apps/admin/yeollin.lock`** holds the versions of the JavaScript packages of the admin, as
+  `bun.lock` does for `apps/front`. `bun run build` installs exactly these. `bun dev` in `apps/admin`
+  updates the file when the CMS or a plugin needs another package. Commit it.
 - **`touch` in `Dockerfile.build`.** Without it Cargo can take the empty programs of
   the layer before for ours, and the image starts and ends without a word.
 - **Two kinds of runners.** The company's runners do not take jobs of public
@@ -184,6 +184,7 @@ Keep everything at its latest version:
 ```bash
 bunx @dependency-check-updates/cli@latest -d -u && bun install
 cargo update
+rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # writes it with the latest versions
 ```
 
 `cargo update` also moves the CMS to its latest commit. Read

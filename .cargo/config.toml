@@ -1,4 +1,0 @@
-# vespera 0.10.1 does not know where cargo builds since 1.100, so the API of a plugin from git
-# would be written where nobody looks. Fixed in dev-five-git/vespera#970: remove this with 0.11.
-[env]
-VESPERA_TARGET_DIR = { value = "target", relative = true }

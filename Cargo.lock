@@ -399,7 +399,7 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 [[package]]
 name = "audit-log"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "anyhow",
  "auth",
@@ -416,7 +416,7 @@ dependencies = [
 [[package]]
 name = "auth"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "anyhow",
  "axum",
@@ -688,9 +688,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.15.0"
+version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+checksum = "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
@@ -1064,7 +1064,7 @@ dependencies = [
 [[package]]
 name = "dashboard"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "anyhow",
  "axum",
@@ -3691,7 +3691,7 @@ checksum = "cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
 [[package]]
 name = "site"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "axum",
  "chrono",
@@ -4386,7 +4386,7 @@ dependencies = [
 [[package]]
 name = "trash"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "axum",
  "chrono",
@@ -4553,15 +4553,16 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vespera"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5b57285dc8ed7b56a28d9ed4ed19e495d49f833d60043421e0d77cc436eb5c5"
+checksum = "5f605a0a6590c645d6afcb3f76b05158471f29cf3d0f4e171597bfdda3a36837"
 dependencies = [
  "axum",
  "axum-extra",
  "chrono",
  "garde",
  "http-body",
+ "pin-project-lite",
  "regex",
  "serde",
  "serde_json",
@@ -4577,22 +4578,23 @@ dependencies = [
 
 [[package]]
 name = "vespera_core"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e48bb58e6801b933e096c549e241fd48bab8e00e2c8a768068bf29abcc499cb"
+checksum = "b398f43cebdc9d569366b7250ab5d57359bd94f4864a9ec3b408b80fe79ea7b3"
 dependencies = [
+ "memchr",
  "miniz_oxide",
  "regex",
  "regex-syntax",
- "serde",
+ "serde_core",
  "serde_json",
 ]
 
 [[package]]
 name = "vespera_inprocess"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee6de527e255ff86b65fffbaa5f28cc09997dea9c95553e02787aa5c6960639f"
+checksum = "0d2b95a963295f765cda5f74d028999a34345415801bf70f7a7b3cd1fb0dda9f"
 dependencies = [
  "arc-swap",
  "axum",
@@ -4600,17 +4602,17 @@ dependencies = [
  "http",
  "http-body",
  "http-body-util",
+ "pin-project-lite",
  "serde",
- "serde_json",
  "tokio",
  "tower",
 ]
 
 [[package]]
 name = "vespera_jni"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acaa22492a27123e7fa150f117e954a8b97cead845020077582e37c1e1238bf5"
+checksum = "8b9f9a535e8bcb764ac8d3ae25618bc3b617743b75a30fe53f2a0888b49964b9"
 dependencies = [
  "futures-util",
  "jni",
@@ -4622,13 +4624,13 @@ dependencies = [
 
 [[package]]
 name = "vespera_macro"
-version = "0.10.1"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f175d997bbbdf7561a5c943e602cd77832c4ae1440ebd5e86eccf9a5f1a9247"
+checksum = "e334c6416194239672c7fdc3d0738459576b252659af2401f5d8213c169bca07"
 dependencies = [
  "proc-macro2",
  "quote",
- "serde",
+ "serde_core",
  "serde_json",
  "syn 3.0.10",
  "vespera_core",
@@ -4636,9 +4638,9 @@ dependencies = [
 
 [[package]]
 name = "vespertide"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa05c50fdc5628e631eba7c3eb21580b975d691e3db841d18c521106efc41c86"
+checksum = "dd4435f486dc25a6e93b27b2355a78813cfcf724748f8de01e453b4b0b06d076"
 dependencies = [
  "sea-orm",
  "vespertide-core",
@@ -4647,18 +4649,18 @@ dependencies = [
 
 [[package]]
 name = "vespertide-config"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7be1630ff58af4e32b29b7a16d9b81fb41b2d243fad791ccd81dc580150abf6e"
+checksum = "5f8afb3c358b8ae542efa115804969eee274fa94478882aaea0fe80252ff81b4"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "vespertide-core"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6409b629e9654c6c9dd9240fb32d6674ee38f01facb30486f6434973df5e894"
+checksum = "e2874b9766cdaa881022d6ca3d521671b9d7784179308dcdf2857cb36f8d060a"
 dependencies = [
  "sea-orm",
  "serde",
@@ -4668,9 +4670,9 @@ dependencies = [
 
 [[package]]
 name = "vespertide-loader"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cea4cb89bcf02f53e5f80e1e890e8afd720efac16a87a9c2b27d52d58b1bc4ad"
+checksum = "dce512227e21cf858154796b8f223b1c550250921888de3b20676d96e57a52bf"
 dependencies = [
  "anyhow",
  "rayon",
@@ -4683,9 +4685,9 @@ dependencies = [
 
 [[package]]
 name = "vespertide-macro"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a06d63cc41905e8a35619c707a4df7d50f4b4ea0230940492d74f8c001351a60"
+checksum = "49d80437dbf9c3f084ce5bf8c55e77c61a9aea124750a6bc4c04bb0af5bbc340"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -4700,15 +4702,15 @@ dependencies = [
 
 [[package]]
 name = "vespertide-naming"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea4c54fd4cd64d4ff266ded5faed554e7fc1c75dba8cf930f8dd4d97f2e0a0a5"
+checksum = "f9e5d4ead01c4ffb3e46786a6688d7559c6fc3e72946da5a45d503ea18388b8b"
 
 [[package]]
 name = "vespertide-planner"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9065aec8807aad01dc5ad5d04b26f3cf48d9b030d3e2462e90a38b76fa4562ed"
+checksum = "282495609ca80681547cdcef816a6a8e546c3a540e54a56666a27f2e345b734b"
 dependencies = [
  "rayon",
  "thiserror",
@@ -4718,9 +4720,9 @@ dependencies = [
 
 [[package]]
 name = "vespertide-query"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6ee0381c7f83a77f16d7f729b2f97357812fa289dd62ac285101909eddcf096"
+checksum = "61419b3bbc4cf9dacf5dd7bb3b557e5b9b65d36b8d0e59210adae56e8ade44fa"
 dependencies = [
  "rayon",
  "sea-query",
@@ -5075,7 +5077,7 @@ checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
 [[package]]
 name = "yeollin-app"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "anyhow",
  "axum",
@@ -5102,7 +5104,7 @@ dependencies = [
 [[package]]
 name = "yeollin-auth"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "argon2",
  "axum",
@@ -5119,7 +5121,7 @@ dependencies = [
 [[package]]
 name = "yeollin-core"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "aes-gcm",
  "ammonia",
@@ -5142,7 +5144,7 @@ dependencies = [
 [[package]]
 name = "yeollin-plugin"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "anyhow",
  "axum",
@@ -5166,7 +5168,7 @@ dependencies = [
 [[package]]
 name = "yeollin-plugin-macros"
 version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fda1fcec4608b2d3e55a5ba966fcd2631303382b"
+source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#fa453f97a7f00d5c7e8a81b02382dcc0d48fb83b"
 dependencies = [
  "proc-macro2",
  "quote",

@@ -15,4 +15,4 @@ service-api = { path = "crates/service-api" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1.55", features = ["full"] }
-vespera = "0.10.1"
+vespera = "0.11.0"

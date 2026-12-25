@@ -64,6 +64,7 @@ scripts/check-image.sh   # 배포 이미지를 만들고 켜서 화면을 요청
 ```bash
 bunx @dependency-check-updates/cli@latest -d -u && bun install
 cargo update
+rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화면의 라이브러리를 최신으로 다시 적습니다
 ```
 
 `cargo update`는 열린 CMS도 최신 커밋으로 올립니다. 배포하기 전에 [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 Upgrading 절을 확인하세요.

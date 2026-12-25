@@ -4,7 +4,6 @@ name: Image
 on:
   pull_request:
     paths:
-      - '.cargo/**'
       - '.dockerignore'
       - '.github/workflows/image.yml'
       - 'Cargo.*'

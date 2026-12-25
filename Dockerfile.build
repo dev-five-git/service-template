@@ -28,7 +28,7 @@ ENV CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0
 
 # The dependencies with empty programs in place of ours, for the same reason as above.
 # The admin is compiled in both profiles: the first one tells the build which plugins it has.
-COPY --parents .cargo Cargo.toml Cargo.lock apis/*/Cargo.toml apps/admin/Cargo.toml crates/*/Cargo.toml plugins/*/Cargo.toml ./
+COPY --parents Cargo.toml Cargo.lock apis/*/Cargo.toml apps/admin/Cargo.toml crates/*/Cargo.toml plugins/*/Cargo.toml ./
 RUN set -eu; \
     for dir in apis/* apps/admin; do mkdir -p $dir/src; echo 'fn main() {}' > $dir/src/main.rs; done; \
     for dir in crates/* plugins/*; do mkdir -p $dir/src; touch $dir/src/lib.rs; done; \
@@ -47,7 +47,7 @@ COPY plugins plugins
 # Cargo would then build nothing, and the empty ones would be shipped.
 RUN find apis apps crates plugins -name '*.rs' -exec touch {} + \
     && cargo build --locked --release -p api \
-    && bun scripts/yeollin.ts build
+    && bun scripts/yeollin.ts build --locked
 RUN tar -czf /api.tar.gz -C target/release api && tar -czf /admin.tar.gz -C target/release admin
 
 FROM alpine AS result

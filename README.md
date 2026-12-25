@@ -101,7 +101,7 @@ rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화
 
 ## 배포
 
-`.github/workflows/deploy.yml`이 PR과 `main` push마다 lint, test, build, 타입 검사를 실행하고, `main`에 push되면 배포까지 합니다(이 템플릿 저장소 자신은 배포하지 않습니다). 배포 환경(DEV/PROD)은 워크플로가 changepacks 결과와 실행 방식에 따라 고릅니다. 이미지에 영향을 주는 PR은 `image.yml`이 실제로 만들고 켜 봅니다.
+`.github/workflows/deploy.yml`이 PR과 `main` push마다 lint, test, build, 타입 검사를 실행하고, `main`에 push되면 배포까지 합니다. 새 저장소는 서버가 정해질 때까지 배포 단계를 건너뜁니다. `SSH_HOSTNAME`, `SSH_USERNAME`, `SSH_PASSWORD`, `SSH_PORT`, `PORT` secrets를 넣고 저장소 변수 `DEPLOY_READY`를 `true`로 두면 배포가 시작됩니다. 배포 환경(DEV/PROD)은 워크플로가 changepacks 결과와 실행 방식에 따라 고릅니다. 이미지에 영향을 주는 PR은 `image.yml`이 실제로 만들고 켜 봅니다.
 
 - `Dockerfile.build`가 고객 화면의 standalone 빌드, API와 관리자의 릴리스 바이너리를 만듭니다.
 - 서버에서는 `docker compose`가 nginx, node(pm2로 front 3000), admin(3001), api(8000) 컨테이너를 띄웁니다. 밖에서는 nginx로만 들어올 수 있습니다.

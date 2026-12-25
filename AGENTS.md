@@ -324,8 +324,9 @@ sign-in) has no good Tauri plugin, write or fix a Tauri plugin instead.
 
 ## 10. Before a new project opens
 
-- [ ] Names: root `package.json`, `README.md`, the titles in `apps/front/src/app`, and
-      `github.repository` in `deploy.yml`
+- [ ] Names: root `package.json`, `README.md`, the titles in `apps/front/src/app`
+- [ ] A server: the secrets `SSH_HOSTNAME`, `SSH_USERNAME`, `SSH_PASSWORD`, `SSH_PORT` and `PORT`,
+      then the repository variable `DEPLOY_READY` = `true`. Until then `deploy.yml` skips the deployment
 - [ ] An icon of the product as `apps/front/src/app/favicon.ico` and `apple-icon.png`. The
       template has none on purpose. The icon of the admin is set in its *Site* menu
 - [ ] Title, description, Open Graph and canonical address of every page, `noindex` for pages

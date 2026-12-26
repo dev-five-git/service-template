@@ -22,3 +22,4 @@ audit-log = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "mai
 auth = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
 trash = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }
 example = { path = "../../plugins/example" }
+backup = { git = "https://github.com/dev-five-git/yeollin-cms", branch = "main" }

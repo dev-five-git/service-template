@@ -27,7 +27,7 @@ async fn main() -> anyhow::Result<()> {
 
     yeollin::yeollin_app! {
         // The menu and the list of plugins keep this order.
-        plugins: [dashboard, example, site, audit_log, auth, trash],
+        plugins: [dashboard, example, site, audit_log, auth, trash, backup],
         openapi: "openapi.json",
         title: "Admin API",
         version: "0.1.0",

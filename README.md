@@ -106,7 +106,7 @@ rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화
 - `Dockerfile.build`가 고객 화면의 standalone 빌드, API와 관리자의 릴리스 바이너리를 만듭니다.
 - 서버에서는 `docker compose`가 nginx, node(pm2로 front 3000), admin(3001), api(8000) 컨테이너를 띄웁니다. 밖에서는 nginx로만 들어올 수 있습니다.
 - 도메인별 라우팅은 `nginx.conf`에 있습니다. `admin.*`은 관리자, `api.*`는 API, 나머지는 고객 화면입니다.
-- 관리자의 DB와 올린 파일은 `admin` 볼륨에 있습니다. 서비스 DB와 함께 백업하세요.
+- 관리자의 DB와 올린 파일은 `admin` 볼륨에 있고, 매일 새벽 4시에 백업합니다. **서비스 DB는 들어 있지 않으니 따로 백업하세요.** 백업도 처음에는 같은 `admin` 볼륨에 있어 볼륨을 잃으면 함께 사라집니다. 다른 디스크가 있으면 `YEOLLIN_BACKUP_DIR`로 정하세요. 그 디스크의 폴더를 `docker-compose.yml`의 `admin`에 볼륨으로 붙여야 컨테이너에서 보입니다.
 
 GitHub secrets에 앞말을 붙여 넣으면 배포할 때 각 컨테이너의 환경 변수가 됩니다.
 

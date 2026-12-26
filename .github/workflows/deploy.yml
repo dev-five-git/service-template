@@ -73,6 +73,8 @@ jobs:
 
   changepacks:
     name: changepacks
+    # 템플릿의 버전은 0.1.0으로 둔다. 템플릿으로 만든 저장소에서만 버전 PR을 만든다
+    if: github.repository != 'dev-five-git/service-template'
     runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux"]') || 'ubuntu-latest' }}
     permissions:
       # create pull request comments

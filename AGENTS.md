@@ -234,6 +234,9 @@ devup_skills { "action": "install" }
 with `bunx @changepacks/cli --yes --update-type <major|minor|patch> --message "..."`;
 without these flags the CLI opens an interactive prompt.
 
+**`dev-five-git/service-template` itself stays at version 0.1.0.** Do not add a changepack log
+there: every project made from it would start with it. Projects made from it do add them.
+
 ## 8. The admin: every feature is a plugin
 
 **Do not write an admin app, and do not add screens to `apps/admin`.** It is a list of

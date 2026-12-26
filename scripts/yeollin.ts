@@ -32,10 +32,10 @@ function installed() {
     run(
       ['cargo', 'install', '--locked', '--debug', '--root', own, ...source],
       root,
-      {
-        CARGO_TARGET_DIR: process.env.CARGO_TARGET_DIR || join(root, 'target'),
-      },
+      // In a folder with the command of another commit, cargo takes that one for this one.
+      { CARGO_TARGET_DIR: join(own, 'build') },
     )
+    rmSync(join(own, 'build'), { force: true, recursive: true })
   }
   return command
 }

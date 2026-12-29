@@ -15,7 +15,7 @@ export function commitOf(lock: string): string {
   if (!commit) throw new Error('Cargo.lock has no Yeollin CMS.')
   if (other)
     throw new Error(
-      `Cargo.lock has Yeollin CMS twice (${commit}, ${other}). Every entry in Cargo.toml has to name the same branch.`,
+      `Cargo.lock has Yeollin CMS twice (${commit}, ${other}). Every entry in Cargo.toml has to name the same tag.`,
     )
   return commit
 }

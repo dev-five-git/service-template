@@ -67,7 +67,21 @@ cargo update
 rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화면의 라이브러리를 최신으로 다시 적습니다
 ```
 
-`cargo update`는 열린 CMS도 최신 커밋으로 올립니다. 배포하기 전에 [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 Upgrading 절을 확인하고, **배포하기 직전에 관리자의 백업·복원에서 [지금 백업]을 누르세요.** 새 버전으로 한 번 켠 DB는 앞의 버전으로 되돌릴 수 없어서, 되돌리려면 그 백업이 있어야 합니다.
+열린 CMS는 정해진 버전(`tag`)으로 설치되어 있어 `cargo update`로는 올라가지 않습니다.
+
+### 열린 CMS 올리기
+
+1. [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 지금 버전 뒤의 Upgrading 절을 읽습니다.
+2. `Cargo.toml`과 `apps/admin/Cargo.toml`에서 열린 CMS의 `tag`를 모두 새 버전으로 바꿉니다.
+3. **두 곳을 모두 바꿨는지 확인하고** 올립니다. 하나라도 옛 버전으로 남으면 두 버전이 함께 들어가 빌드되지 않습니다.
+
+   ```bash
+   grep -n yeollin-cms Cargo.toml apps/admin/Cargo.toml   # tag가 모두 새 버전이어야 합니다
+   cargo update -p yeollin-app
+   rm apps/admin/yeollin.lock && bun yeollin build --skip-backend
+   ```
+
+4. **배포하기 직전에 관리자의 백업·복원에서 [지금 백업]을 누릅니다.** 새 버전으로 한 번 켠 DB는 앞의 버전으로 되돌릴 수 없어서, 되돌리려면 그 백업이 있어야 합니다.
 
 ## devup-mcp로 개발하기
 
@@ -121,7 +135,7 @@ GitHub secrets에 앞말을 붙여 넣으면 배포할 때 각 컨테이너의 �
 
 디스크가 `/mnt/backup`에 있을 때의 순서입니다.
 
-1. 서버에서 폴더를 만들고, 컨테이너의 `admin` 사용자(번호 999)에게 줍니다. **빠뜨리면 백업이 되지 않고 백업·복원 화면도 열리지 않습니다.**
+1. 서버에서 폴더를 만들고, 컨테이너의 `admin` 사용자(번호 999)에게 줍니다. **빠뜨리면 백업이 되지 않고, 백업·복원 화면에 권한을 바꾸라는 안내가 나옵니다.**
 
    ```bash
    sudo install -d -m 700 -o 999 -g 999 /mnt/backup/admin

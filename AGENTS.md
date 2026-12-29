@@ -187,10 +187,11 @@ cargo update
 rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # writes it with the latest versions
 ```
 
-`cargo update` also moves the CMS to its latest commit. Read
+`cargo update` leaves the CMS alone, as it is installed by `tag`. To upgrade it, read
 [its changelog](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md),
-*Upgrading*, before you deploy that. If something breaks, adapt the code. Do not pin
-the old version.
+*Upgrading*, change the `tag` in both `Cargo.toml` and `apps/admin/Cargo.toml`, and run
+`cargo update -p yeollin-app`. With one of them left behind, Cargo builds the CMS twice and
+the types do not match. If something breaks, adapt the code. Do not stay on the old version.
 
 ## 7. Develop with devup-mcp
 

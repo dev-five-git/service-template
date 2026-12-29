@@ -411,8 +411,8 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
 name = "audit-log"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "auth",
@@ -428,8 +428,8 @@ dependencies = [
 
 [[package]]
 name = "auth"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "axum",
@@ -575,8 +575,8 @@ dependencies = [
 
 [[package]]
 name = "backup"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "axum",
@@ -1120,8 +1120,8 @@ dependencies = [
 
 [[package]]
 name = "dashboard"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "axum",
@@ -3765,8 +3765,8 @@ checksum = "cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
 
 [[package]]
 name = "site"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "axum",
  "chrono",
@@ -4464,8 +4464,8 @@ dependencies = [
 
 [[package]]
 name = "trash"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "axum",
  "chrono",
@@ -5155,8 +5155,8 @@ checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
 
 [[package]]
 name = "yeollin-app"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "axum",
@@ -5183,8 +5183,8 @@ dependencies = [
 
 [[package]]
 name = "yeollin-auth"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "argon2",
  "axum",
@@ -5200,8 +5200,8 @@ dependencies = [
 
 [[package]]
 name = "yeollin-core"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "aes-gcm",
  "ammonia",
@@ -5224,8 +5224,8 @@ dependencies = [
 
 [[package]]
 name = "yeollin-plugin"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "anyhow",
  "axum",
@@ -5248,8 +5248,8 @@ dependencies = [
 
 [[package]]
 name = "yeollin-plugin-macros"
-version = "0.1.0"
-source = "git+https://github.com/dev-five-git/yeollin-cms?branch=main#85b746c4678e0c494bf1a7e33d5798c032b43b15"
+version = "0.1.1"
+source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#c0b483f83b6486c3cc96f2bcb7dad9d1f1ab4c50"
 dependencies = [
  "proc-macro2",
  "quote",

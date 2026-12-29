@@ -48,3 +48,30 @@ token=$(ask admin /api/auth/login -H 'Content-Type: application/json' --data "{\
 status=$(ask admin /api/example -H "Authorization: Bearer $token")
 echo "admin to api: $status"
 [ "$status" = '{"connection":"working","database":true}' ]
+
+# The admin goes back to a backup and starts again by itself. Docker must not notice.
+backup() { ask admin "/api/backup$1" -H "Authorization: Bearer $token" "${@:2}"; }
+# until_has <text> <command...>
+until_has() {
+  for _ in $(seq 60); do
+    answer=$("${@:2}" || true)
+    case $answer in *"$1"*) return ;; esac
+    sleep 1
+  done
+  echo "no $1 in: ${answer:0:300}"
+  exit 1
+}
+started() { docker inspect --format '{{.State.StartedAt}} {{.RestartCount}}' "$(compose ps --quiet admin)"; }
+site() { ask admin /api/site/public; }
+
+since=$(started)
+backup '' --request POST > /dev/null
+until_has '"id":"' backup ''
+id=$(echo "$answer" | sed -n 's/.*"backups":\[{[^}]*"id":"\([^"]*\)".*/\1/p')
+ask admin /api/site/settings --request PATCH -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data '{"name":"After the backup"}' > /dev/null
+until_has '"name":"After the backup"' site
+until_has '"state":"ready"' backup "/restores/$id/check" --request POST
+backup "/restores/$id" --request POST > /dev/null
+until_has '"name":""' site
+[ "$(started)" = "$since" ] || { echo "the container has started again"; exit 1; }
+echo "admin: back to its backup"

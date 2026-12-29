@@ -50,7 +50,8 @@ services:
       YEOLLIN_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
     expose:
       - 3001
-    # The database and uploaded files of the admin. Back it up.
+    # The database and uploaded files of the admin, and their backups unless YEOLLIN_BACKUP_DIR
+    # names a folder on another disk. That one needs a volume here as well.
     volumes:
       - admin:/data
     healthcheck:

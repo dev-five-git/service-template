@@ -67,7 +67,21 @@ cargo update
 rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화면의 라이브러리를 최신으로 다시 적습니다
 ```
 
-`cargo update`는 열린 CMS도 최신 커밋으로 올립니다. 배포하기 전에 [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 Upgrading 절을 확인하세요.
+열린 CMS는 정해진 버전(`tag`)으로 설치되어 있어 `cargo update`로는 올라가지 않습니다.
+
+### 열린 CMS 올리기
+
+1. [열린 CMS의 변경 기록](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md)에서 지금 버전 뒤의 Upgrading 절을 읽습니다.
+2. `Cargo.toml`과 `apps/admin/Cargo.toml`에서 열린 CMS의 `tag`를 모두 새 버전으로 바꿉니다.
+3. **두 곳을 모두 바꿨는지 확인하고** 올립니다. 하나라도 옛 버전으로 남으면 두 버전이 함께 들어가 빌드되지 않습니다.
+
+   ```bash
+   grep -n yeollin-cms Cargo.toml apps/admin/Cargo.toml   # tag가 모두 새 버전이어야 합니다
+   cargo update -p yeollin-app
+   rm apps/admin/yeollin.lock && bun yeollin build --skip-backend
+   ```
+
+4. **배포하기 직전에 관리자의 백업·복원에서 [지금 백업]을 누릅니다.** 새 버전으로 한 번 켠 DB는 앞의 버전으로 되돌릴 수 없어서, 되돌리려면 그 백업이 있어야 합니다.
 
 ## devup-mcp로 개발하기
 
@@ -106,7 +120,7 @@ rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # 관리자 화
 - `Dockerfile.build`가 고객 화면의 standalone 빌드, API와 관리자의 릴리스 바이너리를 만듭니다.
 - 서버에서는 `docker compose`가 nginx, node(pm2로 front 3000), admin(3001), api(8000) 컨테이너를 띄웁니다. 밖에서는 nginx로만 들어올 수 있습니다.
 - 도메인별 라우팅은 `nginx.conf`에 있습니다. `admin.*`은 관리자, `api.*`는 API, 나머지는 고객 화면입니다.
-- 관리자의 DB와 올린 파일은 `admin` 볼륨에 있습니다. 서비스 DB와 함께 백업하세요.
+- 관리자의 DB와 올린 파일은 `admin` 볼륨에 있고, 매일 새벽 4시에 백업합니다. **서비스 DB는 들어 있지 않으니 따로 백업하세요.** 백업도 처음에는 같은 `admin` 볼륨에 있어 볼륨을 잃으면 함께 사라집니다. 다른 디스크가 있으면 `YEOLLIN_BACKUP_DIR`로 정하세요. [방법](#관리자의-백업을-다른-디스크에-두기)은 아래에 있습니다.
 
 GitHub secrets에 앞말을 붙여 넣으면 배포할 때 각 컨테이너의 환경 변수가 됩니다.
 
@@ -115,6 +129,21 @@ GitHub secrets에 앞말을 붙여 넣으면 배포할 때 각 컨테이너의 �
 | `API_ENV_DATABASE_URL` | API의 DB |
 | `API_ENV_ADMIN_API_KEY`, `ADMIN_ENV_ADMIN_API_KEY` | 같은 값. 관리자가 API를 부를 때 씁니다 |
 | `ADMIN_ENV_JWT_SECRET` | 관리자 로그인. 32자 이상. 나중에 바꾸면 인증 앱과 메일 비밀번호를 다시 등록해야 합니다 |
+| `ADMIN_ENV_YEOLLIN_BACKUP_DIR` | 다른 디스크가 있을 때만. 관리자의 백업을 두는 폴더 |
+
+### 관리자의 백업을 다른 디스크에 두기
+
+디스크가 `/mnt/backup`에 있을 때의 순서입니다.
+
+1. 서버에서 폴더를 만들고, 컨테이너의 `admin` 사용자(번호 999)에게 줍니다. **빠뜨리면 백업이 되지 않고, 백업·복원 화면에 권한을 바꾸라는 안내가 나옵니다.**
+
+   ```bash
+   sudo install -d -m 700 -o 999 -g 999 /mnt/backup/admin
+   ```
+
+2. `docker-compose.yml`의 `admin`에서 `volumes`에 `- /mnt/backup/admin:/backup`을 더합니다.
+3. secret `ADMIN_ENV_YEOLLIN_BACKUP_DIR`에 `/backup`을 넣고 배포합니다.
+4. 관리자의 백업·복원에서 [지금 백업]을 눌러, 목록에 나오는지 봅니다. 전에 만든 백업은 `admin` 볼륨에 남아 있고 저절로 지워지지 않으니, 필요 없으면 지웁니다.
 
 ## 버전 관리
 

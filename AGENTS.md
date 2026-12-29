@@ -187,10 +187,11 @@ cargo update
 rm apps/admin/yeollin.lock && bun yeollin build --skip-backend   # writes it with the latest versions
 ```
 
-`cargo update` also moves the CMS to its latest commit. Read
+`cargo update` leaves the CMS alone, as it is installed by `tag`. To upgrade it, read
 [its changelog](https://github.com/dev-five-git/yeollin-cms/blob/main/CHANGELOG.md),
-*Upgrading*, before you deploy that. If something breaks, adapt the code. Do not pin
-the old version.
+*Upgrading*, change the `tag` in both `Cargo.toml` and `apps/admin/Cargo.toml`, and run
+`cargo update -p yeollin-app`. With one of them left behind, Cargo builds the CMS twice and
+the types do not match. If something breaks, adapt the code. Do not stay on the old version.
 
 ## 7. Develop with devup-mcp
 
@@ -243,19 +244,27 @@ there: every project made from it would start with it. Projects made from it do 
 plugins and nothing else. Accounts, roles, two-step verification, the activity log, the
 menu and the settings come from Yeollin CMS.
 
+The template has `dashboard`, `site`, `audit-log`, `auth`, `trash` and `backup`. **Keep `backup`**: an upgrade
+begins with a backup, and without one there is no way back. It has the database and the files of the
+admin, not the database of the service.
+
 **First look whether the CMS has it.** These are one command away:
 
 | Plugin | For |
 |--------|-----|
 | `boards`, `faq`, `content` | Notices and other posts, questions and answers, pages |
 | `banners`, `popups` | What the site shows in its places |
-| `forms` | Inquiries and applications, with an inbox |
+| `forms` | Applications and surveys, with an inbox |
+| `inquiries` | Questions of visitors, answered by mail |
+| `members` | Visitors who join and sign in |
+| `disposal` | How long personal data stays. Add it with `forms`, `inquiries` or `members` |
 | `policies` | Terms and privacy policy by version |
 | `media`, `search` | Images and files, search in content |
 | `mail`, `webhooks`, `redirects` | Mails, messages to other systems, old addresses |
 
 ```bash
-bun yeollin plugin add boards     # one of the CMS
+bun yeollin plugin add boards     # one of the CMS, of the commit that is in Cargo.lock
+bun yeollin plugin catalog --lang ko   # what the plugins do and need, and what to set up first
 ```
 
 `apps/front` reads their content from the public API of the admin. See the
@@ -344,7 +353,8 @@ sign-in) has no good Tauri plugin, write or fix a Tauri plugin instead.
 - [ ] CORS origins in `apis/api/src/main.rs`, and `NEXT_PUBLIC_API_URL`
 - [ ] Secrets: `ADMIN_API_KEY` (the same for both), and `JWT_SECRET` of the admin with 32
       characters or more. Changing `JWT_SECRET` later disconnects authenticator apps
-- [ ] Backups of the database and of the `admin` volume, and a restore that someone has tried
+- [ ] Backups: of the database of the service, which nothing here does by itself, and of the admin on
+      another disk (`YEOLLIN_BACKUP_DIR`). A restore of both that someone has tried
 
 This file is the minimum that has to be true even when no skill is loaded. When
 someone points out a mistake, add the rule here so that it does not happen again.

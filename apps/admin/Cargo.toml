@@ -16,10 +16,10 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 vespera = { workspace = true }
 
 # Plugins, which also have to be in the list of src/main.rs. `bun yeollin plugin add <name>` does both.
-dashboard = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
-site = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
-audit-log = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
-auth = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
-trash = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
+dashboard = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
+site = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
+audit-log = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
+auth = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
+trash = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
 example = { path = "../../plugins/example" }
-backup = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
+backup = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }

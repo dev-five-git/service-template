@@ -5,13 +5,13 @@ import { commitOf, stepsOf } from '../yeollin-steps'
 const A = 'a'.repeat(40)
 const B = 'b'.repeat(40)
 const cms = (commit: string) =>
-  `source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.1#${commit}"\n`
+  `source = "git+https://github.com/dev-five-git/yeollin-cms?tag=v0.1.2#${commit}"\n`
 
 describe('commitOf', () => {
   it.each([
     ['with a tag', cms(A) + cms(A)],
-    ['with a branch', cms(A).replace('tag=v0.1.1', 'branch=main')],
-    ['without either', cms(A).replace('?tag=v0.1.1', '')],
+    ['with a branch', cms(A).replace('tag=v0.1.2', 'branch=main')],
+    ['without either', cms(A).replace('?tag=v0.1.2', '')],
     [
       'next to something else from git',
       `source = "git+https://github.com/dev-five-git/other?branch=main#${B}"\n${cms(A)}`,

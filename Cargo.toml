@@ -7,8 +7,8 @@ exclude = ["apps/app"]
 [workspace.dependencies]
 # Yeollin CMS, which apps/admin is made of. To upgrade it, change the tag here and in
 # apps/admin/Cargo.toml. scripts/yeollin.ts always runs the command of the same version.
-yeollin-app = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
-yeollin-plugin = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.1" }
+yeollin-app = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
+yeollin-plugin = { git = "https://github.com/dev-five-git/yeollin-cms", tag = "v0.1.2" }
 
 service-api = { path = "crates/service-api" }
 
